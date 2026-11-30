@@ -1,0 +1,57 @@
+baseURL = "https://tma15.github.io/"
+title = "Takuya Makino"
+locale = "ja"
+theme = "adritian"
+contentDir = "content"
+[module]
+[[module.mounts]]
+source = "assets"
+target = "assets"
+[[module.mounts]]
+source = "static"
+target = "static"
+[[module.mounts]]
+source = "node_modules/bootstrap/scss"
+target = "assets/scss/bootstrap"
+[[module.mounts]]
+source = "node_modules/bootstrap/dist/js"
+target = "assets/js/bootstrap"
+[[module.mounts]]
+source = "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
+target = "assets/js/vendor/bootstrap.bundle.min.js"
+[[module.mounts]]
+source = "node_modules/bootstrap-print-css/css/bootstrap-print.css"
+target = "assets/css/bootstrap-print.css"
+[params]
+logo_text1 = "Takuya"
+logo_text2 = "Makino"
+description = "自然言語処理・機械学習の研究開発"
+[params.colorSchemeSwitcher]
+enable = false
+[[menus.header]]
+name = "プロフィール"
+url = "#about"
+weight = 1
+[[menus.header]]
+name = "専門分野"
+url = "#expertise"
+weight = 2
+[[menus.header]]
+name = "ブログ"
+url = "/post/"
+weight = 3
+[[menus.header]]
+name = "GitHub"
+url = "https://github.com/tma15"
+weight = 4
+[[params.plugins.scss]]
+URL = "scss/adritian.scss"
+[[params.plugins.css]]
+URL = "css/adritian-icons.css"
+[[params.plugins.css]]
+URL = "css/bootstrap-print.css"
+
+[permalinks]
+post = "blog/:year/:month/:day/:title/"
+[markup.goldmark.renderer]
+unsafe = true

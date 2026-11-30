@@ -1,5 +1,8 @@
 *.swp
-content
-layouts
-themes
+/content
+/layouts
+/themes
+/site/public/
+/site/resources/
+/site/node_modules/
 .DS_Store
