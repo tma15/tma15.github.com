@@ -25,16 +25,16 @@ target = "assets/css/bootstrap-print.css"
 [params]
 logo_text1 = "Takuya"
 logo_text2 = "Makino"
-description = "自然言語処理・機械学習の研究開発"
+description = "Takuya Makino の対外成果"
 [params.colorSchemeSwitcher]
 enable = false
 [[menus.header]]
-name = "プロフィール"
-url = "#about"
+name = "論文"
+url = "/#publications"
 weight = 1
 [[menus.header]]
-name = "専門分野"
-url = "#expertise"
+name = "特許"
+url = "/#patents"
 weight = 2
 [[menus.header]]
 name = "ブログ"
@@ -44,6 +44,14 @@ weight = 3
 name = "GitHub"
 url = "https://github.com/tma15"
 weight = 4
+[[menus.footer]]
+name = "問い合わせ"
+url = "/inquiry/"
+weight = 1
+[[menus.footer]]
+name = "プライバシーポリシー"
+url = "/privacy-policy/"
+weight = 2
 [[params.plugins.scss]]
 URL = "scss/adritian.scss"
 [[params.plugins.css]]

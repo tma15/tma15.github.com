@@ -2,3 +2,28 @@
   window.MathJax = {tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]}};
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+{{ if eq .Section "post" }}
+<style>
+main.container{max-width: 960px}
+{{ if .IsPage }}
+article#content :is(h2,h3,h4,h5,h6):not(:first-child){margin-top:2rem}
+{{ end }}
+</style>
+{{ end }}
+<style>
+.legacy-post-item{display:flex;gap:1.5rem;align-items:flex-start;padding:1.5rem 0;border-bottom:1px solid var(--bs-border-color)}
+.legacy-post-image{flex:0 0 128px;width:128px;height:96px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:6px;background:var(--bs-tertiary-bg)}
+.legacy-post-image img{display:block;width:100%;height:100%;object-fit:contain}
+.legacy-post-body{min-width:0;flex:1}.legacy-post-body h2{font-size:1.25rem;margin:0 0 .5rem}.legacy-post-summary p{margin:0 0 .5rem}.legacy-pagination{display:flex;gap:1.5rem;align-items:center;justify-content:center;margin:2rem 0}
+@media(max-width:575px){.legacy-post-item{gap:.8rem}.legacy-post-image{flex-basis:80px;width:80px;height:64px}.legacy-post-body h2{font-size:1.05rem}}
+</style>
+<style>
+#publications .text-section__content ul,#patents .text-section__content ul{list-style:none;padding:0;margin:1rem 0 2.25rem}
+#publications .text-section__content li,#patents .text-section__content li{padding:1rem 0;border-bottom:1px solid var(--bs-border-color)}
+#publications .text-section__content li::before,#patents .text-section__content li::before{content:none}
+#publications .text-section__content li>a:first-child,#patents .text-section__content li>a:first-child{font-weight:600;text-decoration:none;line-height:1.5}
+#publications .text-section__content li>a:first-child:hover,#patents .text-section__content li>a:first-child:hover{text-decoration:underline}
+#publications .publication-authors,#publications .publication-venue{display:block;line-height:1.55;margin-top:.25rem}
+#publications .publication-venue{font-size:.9rem;color:var(--bs-secondary-color)}
+#publications .text-section__content h3{margin:2.25rem 0 .5rem;font-size:1.25rem}
+</style>

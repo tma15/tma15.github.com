@@ -4,5 +4,6 @@
 /themes
 /site/public/
 /site/resources/
+/site/.hugo_build.lock
 /site/node_modules/
 .DS_Store

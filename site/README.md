@@ -24,3 +24,7 @@ hugo server
 Linux x64では、PATHに追加するディレクトリを `node_modules/sass-embedded-linux-x64/dart-sass` に置き換えます。ビルド結果はGit管理しない `public/` に出力します。
 
 GitHub Actionsはビルドと旧サイトのサイトマップURL・記事内のローカル画像を確認し、結果をアーティファクトに保存します。公開はまだ行いません。テーマの見た目、記事本文、数式、埋め込みやリンクなどは公開前に確認が必要です。
+
+## 公開の準備
+
+`site-deploy.yml` はGitHub Pagesに公開するための手動実行専用ワークフローです。通常のpushでは公開しません。利用にはワークフローをGitHubに反映し、リポジトリのSettings → Pagesで公開元をGitHub Actionsに設定する必要があります。公開前にビルド・表示を確認し、実行するブランチと `github-pages` 環境の制限を確認してください。手動実行すると現在の公開サイトが置き換わります。
