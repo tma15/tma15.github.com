@@ -1,0 +1,31 @@
+{{ define "main" }}
+<div id="main-content" tabindex="-1" class="section">
+  <div class="container">
+    <h1>ブログ</h1>
+    {{ with .Content }}<div class="content">{{ . }}</div>{{ end }}
+    {{ $paginator := .Paginate (.RegularPages.ByDate.Reverse) }}
+    <div class="section-posts mt-5">
+      {{ range $paginator.Pages }}
+        <article class="legacy-post-item">
+          {{ $post := . }}
+          {{ with .Params.thumbnailImage }}
+            <a class="legacy-post-image" href="{{ $post.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . | relURL }}" alt="" loading="lazy"></a>
+          {{ end }}
+          <div class="legacy-post-body">
+            <h2 class="post-list-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+            {{ with .Summary }}<div class="legacy-post-summary">{{ . }}</div>{{ end }}
+            <div class="post-meta"><small class="text-muted">{{ .Date.Format "2006-01-02" }}</small></div>
+          </div>
+        </article>
+      {{ end }}
+    </div>
+    {{ if gt $paginator.TotalPages 1 }}
+      <nav class="legacy-pagination" aria-label="記事一覧のページ送り">
+        {{ with $paginator.Prev }}<a href="{{ .URL }}">← 新しい記事</a>{{ end }}
+        <span>{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
+        {{ with $paginator.Next }}<a href="{{ .URL }}">古い記事 →</a>{{ end }}
+      </nav>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
