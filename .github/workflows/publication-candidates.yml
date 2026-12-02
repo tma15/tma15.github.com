@@ -1,0 +1,36 @@
+name: Detect publication candidates
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 0 1 * *'
+
+permissions:
+  contents: read
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Find candidates
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python scripts/publication_candidates.py
+      - name: Create or update review pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automated/publication-candidates
+          commit-message: 'Update publication candidates'
+          title: '論文の追加候補を確認'
+          body: |
+            OpenAlex で検出した論文候補です。著者、掲載先、年、Long／Short や既存項目との重複を確認してください。
+            掲載する場合は `site/content/home/home.md` に手動で追加し、対象外は `scripts/publication-ignore.json` に登録してください。
+          add-paths: publication-candidates.md
+          delete-branch: true
