@@ -10,7 +10,7 @@
 
 ## ビルド
 
-Hugo 0.170.1とNode.js 22が必要です。`site/` で `npm ci` を実行後、Dart Sassの実行ファイルをPATHに追加してから `hugo` を実行します。たとえばApple Silicon Macでは次のとおりです。
+Hugo（バージョンは `.hugo-version` を参照）とNode.js 22が必要です。Hugoを更新するときは `.hugo-version` を変更してください。`site/` で `npm ci` を実行後、Dart Sassの実行ファイルをPATHに追加してから `hugo` を実行します。たとえばApple Silicon Macでは次のとおりです。
 
 ```sh
 cd site

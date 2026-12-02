@@ -2,8 +2,8 @@
   "name": "tma15-site",
   "private": true,
   "devDependencies": {
-    "bootstrap": "5.3.8",
-    "bootstrap-print-css": "1.0.0",
+    "bootstrap": "5.3.9",
+    "bootstrap-print-css": "1.0.1",
     "sass-embedded": "1.108.2"
   }
 }
