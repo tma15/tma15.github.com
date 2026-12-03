@@ -24,7 +24,7 @@ jobs:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python scripts/publication_candidates.py
       - name: Create or update review pull request
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: automated/publication-candidates
           commit-message: 'Update publication candidates'
