@@ -19,6 +19,7 @@ draft = false
 
 ### 査読付き国際会議論文
 
+- **Counterfactual Aspect Supervision for ColBERT**<span class="publication-authors"><u>Takuya Makino</u>, Noriki Nishida, Ruihan Li, Mami Egawa</span><span class="publication-venue">ECIR 2027, Findings（Full Papers track）</span>
 - [kNNBE: Incorporating Labeled Sentences in Bi-encoder Inference for Fast and Accurate Skill Mapping](https://megagon.ai/publications/knnbe-incorporating-labeled-sentences-in-bi-encoder-inference-for-fast-and-accurate-skill-mapping/)<span class="publication-authors"><u>Takuya Makino</u></span><span class="publication-venue">CIKM 2025, Short Paper</span>
 - [SILVER: Self Data Augmentation for Out-of-Scope Detection in Dialogues](https://aclanthology.org/2023.ijcnlp-main.3/)<span class="publication-authors">Chunpeng Ma, <u>Takuya Makino</u></span><span class="publication-venue">IJCNLP-AACL 2023, Long Paper</span>
 - [Improving Neural Language Processing with Named Entities](https://aclanthology.org/2021.ranlp-1.107/)<span class="publication-authors">Kyoumoto Matsushita, <u>Takuya Makino</u>, Tomoya Iwakura</span><span class="publication-venue">RANLP 2021</span>
