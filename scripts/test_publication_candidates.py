@@ -4,6 +4,7 @@ from publication_candidates import existing_publications, render
 HOME = '''{{< text-section title="論文・発表" sectionId="publications" >}}
 - [kNNBE: Example](https://example.org/paper)
 - [Japanese title](https://doi.org/10.1234/ABC)
+- **Existing Paper**<span class="publication-authors">Takuya Makino</span><span class="publication-venue">ECIR 2027</span>
 {{< /text-section >}}'''
 
 
@@ -22,6 +23,18 @@ class CandidateTests(unittest.TestCase):
         self.assertIn('New work', result)
         self.assertIn('Crossref title', result)
         self.assertIn('A B', result)
+
+    def test_unlinked_paper_proposes_doi_without_new_paper(self):
+        result = render([work('Existing Paper', 'https://doi.org/10.1234/example')], HOME, {}, lambda _: self.fail('unexpected Crossref lookup'))
+        self.assertIn('既存論文のURL追加候補', result)
+        self.assertIn('https://doi.org/10.1234/example', result)
+        self.assertNotIn('未掲載の論文候補', result)
+
+    def test_unlinked_paper_without_doi_is_not_new(self):
+        self.assertIsNone(render([work('Existing Paper')], HOME, {}, lambda _: self.fail('unexpected Crossref lookup')))
+
+    def test_ignored_url_candidate(self):
+        self.assertIsNone(render([work('Existing Paper', 'https://doi.org/10.1234/example')], HOME, {'openalex_ids': ['W1']}, lambda _: self.fail('unexpected Crossref lookup')))
 
     def test_invalid_source_fails_closed(self):
         with self.assertRaises(ValueError):

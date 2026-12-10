@@ -28,9 +28,9 @@ jobs:
         with:
           branch: automated/publication-candidates
           commit-message: 'Update publication candidates'
-          title: '論文の追加候補を確認'
+          title: '論文とURLの追加候補を確認'
           body: |
-            OpenAlex で検出した論文候補です。著者、掲載先、年、Long／Short や既存項目との重複を確認してください。
-            掲載する場合は `site/content/home/home.md` に手動で追加し、対象外は `scripts/publication-ignore.json` に登録してください。
+            OpenAlex で検出した論文・URL候補です。著者、掲載先、年、Long／Short や既存項目との重複を確認してください。
+            掲載やURL追加は `site/content/home/home.md` を手動で編集し、対象外は `scripts/publication-ignore.json` に登録してください。
           add-paths: publication-candidates.md
           delete-branch: true
