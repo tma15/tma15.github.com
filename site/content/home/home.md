@@ -51,6 +51,7 @@ draft = false
 {{< /text-section >}}
 
 {{< text-section title="学会活動" sectionId="service" >}}
+- 2026 — [International Workshop on AI for Human Resources and Public Employment Services（AI4HR & PES 2026）](https://ai4hrpes.github.io/ecmlpkdd2026/)：査読者
 - 2026 — [ACL Rolling Review](https://aclrollingreview.org/)：査読者（May 2026サイクル）
 - 2026 — [言語処理学会第32回年次大会](https://www.anlp.jp/proceedings/annual_meeting/2026/index.html)：セッション座長（P1：情報検索・テキストマイニング／機械翻訳）
 - 2025 — [言語処理学会第31回年次大会](https://www.anlp.jp/nlp2025/)：大会賞審査員（優秀賞・若手奨励賞）
