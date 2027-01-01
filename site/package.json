@@ -4,6 +4,6 @@
   "devDependencies": {
     "bootstrap": "5.3.9",
     "bootstrap-print-css": "1.0.1",
-    "sass-embedded": "1.108.2"
+    "sass-embedded": "2.3.0"
   }
 }
